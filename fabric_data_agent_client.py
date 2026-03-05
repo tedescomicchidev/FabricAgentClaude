@@ -16,7 +16,7 @@ import warnings
 from typing import Optional
 
 import requests
-from azure.identity import InteractiveBrowserCredential
+from azure.identity import DeviceCodeCredential
 from openai import OpenAI
 
 warnings.filterwarnings(
@@ -43,7 +43,7 @@ class FabricDataAgentClient:
         self._authenticate()
 
     def _authenticate(self):
-        self.credential = InteractiveBrowserCredential(tenant_id=self.tenant_id)
+        self.credential = DeviceCodeCredential(tenant_id=self.tenant_id)
         self._refresh_token()
 
     def _refresh_token(self):
